@@ -118,6 +118,10 @@ export const EnvelopeSignerPageRenderer = ({ pageData }: { pageData: PageRenderD
   const signature = useRef(signatureState);
   const autoInsertedSingleSignature = useRef(false);
 
+  // The signature which last failed to auto insert. Signing re-renders this component even when
+  // it fails, so without this a rejected signature would be retried in an endless loop.
+  const failedAutoInsertSignature = useRef<string | null>(null);
+
   useEffect(() => {
     fullName.current = fullNameState;
     email.current = emailState;
@@ -134,7 +138,8 @@ export const EnvelopeSignerPageRenderer = ({ pageData }: { pageData: PageRenderD
       field?.type !== FieldType.SIGNATURE ||
       field.inserted ||
       !signatureState ||
-      autoInsertedSingleSignature.current
+      autoInsertedSingleSignature.current ||
+      failedAutoInsertSignature.current === signatureState
     ) {
       return;
     }
@@ -160,6 +165,7 @@ export const EnvelopeSignerPageRenderer = ({ pageData }: { pageData: PageRenderD
       },
       actionTarget: field.type,
     }).catch(() => {
+      failedAutoInsertSignature.current = signatureState;
       autoInsertedSingleSignature.current = false;
     });
   }, [executeActionAuthProcedure, recipient.role, recipientFieldsRemaining, signatureState, signFieldInternal]);
