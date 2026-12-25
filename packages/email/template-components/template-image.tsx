@@ -1,4 +1,5 @@
 import { Img } from '../components';
+import { BBAK_EMAIL_ASSET_BASE_URL, getEmailAssetUrl } from '../utils/asset-url';
 
 export interface TemplateImageProps {
   assetBaseUrl: string;
@@ -7,9 +8,9 @@ export interface TemplateImageProps {
 }
 
 export const TemplateImage = ({ assetBaseUrl, className, staticAsset }: TemplateImageProps) => {
-  const getAssetUrl = (path: string) => `https://b-bak.de${path}`;
-
-  return <Img className={className} src={getAssetUrl(`/static/${staticAsset}`)} alt="" />;
+  return (
+    <Img className={className} src={getEmailAssetUrl(BBAK_EMAIL_ASSET_BASE_URL, `static/${staticAsset}`)} alt="" />
+  );
 };
 
 export default TemplateImage;

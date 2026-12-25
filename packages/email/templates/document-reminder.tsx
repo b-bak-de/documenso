@@ -7,6 +7,7 @@ import { Section, Text } from '../components';
 import { BbakEmailLayout } from '../template-components/bbak-email-layout';
 import { TemplateCustomMessageBody } from '../template-components/template-custom-message-body';
 import { TemplateDocumentReminder } from '../template-components/template-document-reminder';
+import { TemplateNewAccountWarning } from '../template-components/template-new-account-warning';
 
 export type DocumentReminderEmailTemplateProps = {
   recipientName: string;
@@ -16,6 +17,7 @@ export type DocumentReminderEmailTemplateProps = {
   customBody?: string;
   role: RecipientRole;
   reportUrl?: string;
+  newAccountWarningSenderEmail?: string;
 };
 
 export const DocumentReminderEmailTemplate = ({
@@ -26,6 +28,7 @@ export const DocumentReminderEmailTemplate = ({
   customBody,
   role = RecipientRole.SIGNER,
   reportUrl,
+  newAccountWarningSenderEmail,
 }: DocumentReminderEmailTemplateProps) => {
   const { _ } = useLingui();
 
@@ -35,6 +38,10 @@ export const DocumentReminderEmailTemplate = ({
 
   return (
     <BbakEmailLayout assetBaseUrl={assetBaseUrl} previewText={_(previewText)}>
+      {newAccountWarningSenderEmail && (
+        <TemplateNewAccountWarning senderEmail={newAccountWarningSenderEmail} reportUrl={reportUrl} />
+      )}
+
       <TemplateDocumentReminder
         recipientName={recipientName}
         documentName={documentName}

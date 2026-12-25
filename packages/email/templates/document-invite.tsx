@@ -8,6 +8,7 @@ import { Section, Text } from '../components';
 import { BbakEmailLayout } from '../template-components/bbak-email-layout';
 import { TemplateCustomMessageBody } from '../template-components/template-custom-message-body';
 import { TemplateDocumentInvite } from '../template-components/template-document-invite';
+import { TemplateNewAccountWarning } from '../template-components/template-new-account-warning';
 
 export type DocumentInviteEmailTemplateProps = {
   customBody?: string;
@@ -24,6 +25,12 @@ export type DocumentInviteEmailTemplateProps = {
   teamEmail?: string;
   teamName?: string;
   assetBaseUrl?: string;
+
+  /**
+   * The user's own email, not a team email, so the recipient can verify who
+   * actually contacted them.
+   */
+  newAccountWarningSenderEmail?: string;
 };
 
 export const DocumentInviteEmailTemplate = ({
@@ -38,6 +45,8 @@ export const DocumentInviteEmailTemplate = ({
   signDocumentLink = 'https://b-bak.de',
   teamName = '',
   assetBaseUrl = 'http://localhost:3002',
+  reportUrl,
+  newAccountWarningSenderEmail,
 }: DocumentInviteEmailTemplateProps) => {
   const { _ } = useLingui();
   const action = _(RECIPIENT_ROLES_DESCRIPTION[role].actionVerb).toLowerCase();
@@ -48,6 +57,10 @@ export const DocumentInviteEmailTemplate = ({
 
   return (
     <BbakEmailLayout assetBaseUrl={assetBaseUrl} previewText={_(previewText)}>
+      {newAccountWarningSenderEmail && (
+        <TemplateNewAccountWarning senderEmail={newAccountWarningSenderEmail} reportUrl={reportUrl} />
+      )}
+
       <TemplateDocumentInvite
         inviterName={inviterName}
         inviterEmail={inviterEmail ?? ''}

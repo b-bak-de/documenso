@@ -1,4 +1,5 @@
 import { Column, Img, Row, Section } from '../components';
+import { BBAK_EMAIL_ASSET_BASE_URL, getEmailAssetUrl } from '../utils/asset-url';
 
 export interface TemplateDocumentImageProps {
   assetBaseUrl: string;
@@ -6,17 +7,17 @@ export interface TemplateDocumentImageProps {
 }
 
 export const TemplateDocumentImage = ({ assetBaseUrl, className }: TemplateDocumentImageProps) => {
-  const getAssetUrl = (path: string) => {
-    return `https://b-bak.de${path}`;
-  };
-
   return (
     <Section className={className}>
       <Row className="table-fixed">
         <Column />
 
         <Column>
-          <Img className="mx-auto h-42" src={getAssetUrl('/static/document.png')} alt="B-BAK" />
+          <Img
+            className="mx-auto h-42"
+            src={getEmailAssetUrl(BBAK_EMAIL_ASSET_BASE_URL, 'static/document.png')}
+            alt="B-BAK"
+          />
         </Column>
 
         <Column />
