@@ -164,11 +164,11 @@ export function LayoutContent({ children }: { children: React.ReactNode }) {
     <html translate="no" lang={lang} data-theme={theme} className={theme ?? ''} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
-        <link rel="apple-touch-icon" sizes="180x180" href={`${basePath}/favicon.svg`} />
+        <link rel="apple-touch-icon" sizes="180x180" href={`${basePath}/favicon.svg?v=2`} />
         <link
           rel="icon"
           type="image/svg+xml"
-          href={`${basePath}/${theme === 'dark' ? 'bbak-logo-dark.svg' : 'favicon.svg'}`}
+          href={`${basePath}/${theme === 'dark' ? 'bbak-logo-dark.svg?v=2' : 'favicon.svg?v=2'}`}
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="manifest" href={`${basePath}/site.webmanifest`} />

@@ -49,7 +49,7 @@ export const BbakEmailLayout = ({ children, previewText }: BbakEmailLayoutProps)
                               alt="B-BAK Logo"
                               className="email-logo"
                               height="102"
-                              src="https://b-bak.de/assets/email-logo.png"
+                              src="https://b-bak.de/assets/email-logo-2.png"
                               style={styles.logo}
                               width="92"
                             />
