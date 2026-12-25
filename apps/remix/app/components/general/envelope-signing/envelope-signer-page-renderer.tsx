@@ -171,6 +171,7 @@ export const EnvelopeSignerPageRenderer = ({ pageData }: { pageData: PageRenderD
   }, [executeActionAuthProcedure, recipient.role, recipientFieldsRemaining, signatureState, signFieldInternal]);
 
   const cachedRenderFields = useRef<Map<number, CachedRenderField>>(new Map());
+  const hasRenderedWithFonts = useRef(false);
 
   const { onFieldSigned, onFieldUnsigned, onSignatureChanged } = useEmbedSigningContext() || {};
 
@@ -559,11 +560,12 @@ export const EnvelopeSignerPageRenderer = ({ pageData }: { pageData: PageRenderD
 
     fieldGroup.setAttr(IS_GROUP_NAVIGABLE_ATTR, Boolean(fieldToRender.groupId && !fieldToRender.fieldMeta?.readOnly));
 
-    fieldGroup.off('mouseenter mouseleave');
-    fieldGroup.on('mouseenter', () => {
+    // Namespaced, since removing every hover listener would also remove the hover highlight.
+    fieldGroup.off('mouseover.cursor mouseout.cursor');
+    fieldGroup.on('mouseover.cursor', () => {
       pageLayer.current?.getStage()?.container().style.setProperty('cursor', 'pointer');
     });
-    fieldGroup.on('mouseleave', () => {
+    fieldGroup.on('mouseout.cursor', () => {
       pageLayer.current?.getStage()?.container().style.removeProperty('cursor');
     });
   };
@@ -764,9 +766,13 @@ export const EnvelopeSignerPageRenderer = ({ pageData }: { pageData: PageRenderD
         return;
       }
 
-      // Field text is measured by Konva. Re-render after the signature font is
-      // ready so the initial render uses the final metrics instead of fallback metrics.
-      cachedRenderFields.current.clear();
+      // Field text is measured by Konva. Redraw every field once the signature font is ready, so
+      // the initial render uses the final metrics instead of fallback metrics. After that only
+      // changed fields are redrawn.
+      if (!hasRenderedWithFonts.current) {
+        cachedRenderFields.current.clear();
+        hasRenderedWithFonts.current = true;
+      }
 
       // Read through a ref because this runs after an await point, and a stale closure
       // would redraw spinners and highlights which have since been cleared.
