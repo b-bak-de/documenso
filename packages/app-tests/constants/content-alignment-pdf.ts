@@ -33,10 +33,10 @@ export type ContentTestData = {
 export const CONTENT_ALIGNMENT_PDF = fs.readFileSync(path.join(__dirname, '../../../assets/content-alignment.pdf'));
 
 /**
- * The Documenso wordmark, wide (about 6.8:1) so fitting, centering and
+ * The B-BAK logo, not square so fitting, centering and
  * rotation are all visible.
  */
-export const CONTENT_ALIGNMENT_LOGO_PNG = fs.readFileSync(path.join(__dirname, '../../../packages/assets/logo.png'));
+export const CONTENT_ALIGNMENT_LOGO_PNG = fs.readFileSync(path.join(__dirname, '../../../packages/assets/bbak-logo.png'));
 
 export const CONTENT_ALIGNMENT_PAGES = {
   text: 1,

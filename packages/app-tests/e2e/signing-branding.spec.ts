@@ -13,7 +13,7 @@ const BRANDING_URL = 'https://brand.example/signing?source=documenso';
 const PDF_PAGE_SELECTOR = 'img[data-page-number]';
 
 const readBrandingLogo = async () => {
-  const logo = await fs.readFile(path.join(__dirname, '../../assets/logo.png'));
+  const logo = await fs.readFile(path.join(__dirname, '../../assets/bbak-logo.png'));
 
   return JSON.stringify({
     type: DocumentDataType.BYTES_64,

@@ -25,7 +25,7 @@ test.describe.configure({
 });
 
 const examplePdfBuffer = fs.readFileSync(path.join(__dirname, '../../../../../assets/example.pdf'));
-const logoPngBuffer = fs.readFileSync(path.join(__dirname, '../../../../../packages/assets/logo.png'));
+const logoPngBuffer = fs.readFileSync(path.join(__dirname, '../../../../../packages/assets/bbak-logo.png'));
 
 /**
  * Set the content allowances on the organisation that owns the seeded team.

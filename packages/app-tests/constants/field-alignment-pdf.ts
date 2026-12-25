@@ -15,7 +15,7 @@ export type FieldTestData = TFieldAndMeta & {
 };
 
 export const signatureBase64Demo = `data:image/png;base64,${fs.readFileSync(
-  path.join(__dirname, '../../../packages/assets/', 'logo_icon.png'),
+  path.join(__dirname, '../../../packages/assets/', 'bbak-logo.png'),
   'base64',
 )}`;
 

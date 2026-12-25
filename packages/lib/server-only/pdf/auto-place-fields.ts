@@ -2,9 +2,9 @@ import { type TFieldAndMeta, ZEnvelopeFieldAndMetaSchema } from '@documenso/lib/
 import { PDF, rgb } from '@libpdf/core';
 import type { FieldType, Recipient } from '@prisma/client';
 
+import { findPlaceholderMatches } from './find-placeholder-matches';
 import { parseFieldMetaFromPlaceholder, parseFieldTypeFromPlaceholder } from './helpers';
 
-const PLACEHOLDER_REGEX = /\{\{([^}]+)\}\}/g;
 const DEFAULT_FIELD_HEIGHT_PERCENT = 2;
 const MIN_HEIGHT_THRESHOLD = 0.01;
 
@@ -70,7 +70,7 @@ export const extractPlaceholdersFromPDF = async (pdf: Buffer): Promise<Placehold
     const pageWidth = page.width;
     const pageHeight = page.height;
 
-    const matches = page.findText(PLACEHOLDER_REGEX);
+    const matches = findPlaceholderMatches(page);
 
     for (const match of matches) {
       const placeholder = match.text;

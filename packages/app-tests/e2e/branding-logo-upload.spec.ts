@@ -10,7 +10,7 @@ import { apiSignin, WEBAPP_ORIGIN_HEADERS } from './fixtures/authentication';
 
 test.describe.configure({ mode: 'parallel' });
 
-const LOGO_PATH = path.join(__dirname, '../../assets/logo.png');
+const LOGO_PATH = path.join(__dirname, '../../assets/bbak-logo.png');
 
 type MultipartFile = { name: string; mimeType: string; buffer: Buffer };
 
